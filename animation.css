@@ -1,0 +1,108 @@
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-in { opacity: 1; transform: none; will-change: auto; }
+
+/* Marquee (ticker + any track) */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+
+
+/* Hero entrance after preloader */
+@keyframes heroLine {
+  from { opacity: 0; transform: translateY(0.5em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes heroPortraitIn {
+  from { opacity: 0; transform: scale(0.92) translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.hero.is-entering .eyebrow { animation: heroUp 0.7s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero.is-entering .hero-name span { animation: heroLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero.is-entering .hero-name span:nth-child(1) { animation-delay: 0.1s; }
+.hero.is-entering .hero-name span:nth-child(2) { animation-delay: 0.2s; }
+.hero.is-entering .hero-name span:nth-child(3) { animation-delay: 0.3s; }
+.hero.is-entering .hero-sub { animation: heroUp 0.7s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero.is-entering .hero-cta { animation: heroUp 0.7s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero.is-entering .hero-portrait { animation: heroPortraitIn 1s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Ambient drifting glows */
+@keyframes heroDriftA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-3%, 4%, 0) scale(1.12); }
+}
+@keyframes heroDriftB {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(4%, -3%, 0) scale(0.95); }
+}
+.hero::before { animation: heroDriftA 22s ease-in-out infinite alternate; will-change: transform; }
+.hero::after { animation: heroDriftB 26s ease-in-out infinite alternate; will-change: transform; }
+
+/* Jelly hover for buttons */
+@keyframes jelly {
+  0% { scale: 1 1; }
+  22% { scale: 1.14 0.86; }
+  42% { scale: 0.9 1.1; }
+  60% { scale: 1.05 0.95; }
+  76% { scale: 0.98 1.02; }
+  100% { scale: 1 1; }
+}
+/* Trigger the jelly on press (class added by JS so it completes on quick taps) */
+.is-jelly {
+  animation: jelly 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Brand typing caret */
+@keyframes brandCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Rotating portrait stamp */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Mobile menu links */
+.mobile-menu.is-open nav a {
+  animation: menu-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mobile-menu.is-open nav a:nth-child(1) { animation-delay: 0.05s; }
+.mobile-menu.is-open nav a:nth-child(2) { animation-delay: 0.1s; }
+.mobile-menu.is-open nav a:nth-child(3) { animation-delay: 0.15s; }
+.mobile-menu.is-open nav a:nth-child(4) { animation-delay: 0.2s; }
+.mobile-menu.is-open nav a:nth-child(5) { animation-delay: 0.25s; }
+.mobile-menu.is-open nav a:nth-child(6) { animation-delay: 0.3s; }
+.mobile-menu.is-open nav a:nth-child(7) { animation-delay: 0.35s; }
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .ticker-track { animation: none !important; }
+  .portrait-stamp svg { animation: none !important; }
+  .section-line { transform: scaleX(1) !important; }
+  .brand-text::after { animation: none !important; opacity: 1; }
+  .site-header.is-hidden { transform: none !important; }
+}

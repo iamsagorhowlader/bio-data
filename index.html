@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme-v2");
+          if (!t) t = "dark";
+          document.documentElement.setAttribute("data-theme", t);
+          var g = localStorage.getItem("glass-v2");
+          if (g === null) g = "on";
+          if (g === "on") document.documentElement.classList.add("glass-on");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.classList.add("glass-on");
+        }
+      })();
+      document.documentElement.classList.add("js-loading");
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          var b = document.getElementById("boot");
+          if (b) b.classList.add("is-exit");
+          document.documentElement.classList.remove("js-loading");
+          setTimeout(function () { if (b) b.remove(); }, 1000);
+        }, 4200);
+      });
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Sagor" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Sagor Chandra Howlader — software and systems engineer working across web applications, embedded systems, and IT infrastructure." />
+    <title>Sagor Chandra Howlader — Software &amp; Systems Engineer</title>
+    <!-- TODO: replace https://your-domain.com with your real deployed URL -->
+    <link rel="canonical" href="https://your-domain.com/" />
+    <link rel="preload" as="image" href="profile.webp" type="image/webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sagor Chandra Howlader" />
+    <meta property="og:title" content="Sagor Chandra Howlader — Software &amp; Systems Engineer" />
+    <meta property="og:description" content="Software &amp; Systems Engineer working across web applications, embedded systems, and IT infrastructure." />
+    <meta property="og:url" content="https://your-domain.com/" />
+    <meta property="og:image" content="https://your-domain.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sagor Chandra Howlader — Software & Systems Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sagor Chandra Howlader — Software &amp; Systems Engineer" />
+    <meta name="twitter:description" content="Software &amp; Systems Engineer working across web applications, embedded systems, and IT infrastructure." />
+    <meta name="twitter:image" content="https://your-domain.com/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sagor Chandra Howlader",
+        "jobTitle": "Software & Systems Engineer",
+        "email": "sagorchandrahowlader@gmail.com",
+        "telephone": "+8801792861244",
+        "address": { "@type": "PostalAddress", "addressLocality": "Gazipur", "addressCountry": "BD" },
+        "sameAs": [
+          "https://github.com/iamsagorhowlader",
+          "https://www.linkedin.com/in/iamsagorhowlader",
+          "https://www.instagram.com/iamsagorhowlader/",
+          "https://www.facebook.com/iamsagorhowlader"
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="animation.css" />
+    <noscript><style>.reveal{opacity:1!important;transform:none!important}.section-line{transform:scaleX(1)!important}.boot{display:none!important}html.js-loading body{overflow:auto!important}</style></noscript>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="boot" id="boot" aria-hidden="true">
+      <div class="boot-stage">
+        <div class="boot-word"><span id="bootLine1"></span></div>
+        <div class="boot-handle" id="bootLine2"></div>
+      </div>
+      <div class="boot-progress" aria-hidden="true"><span id="bootProgress"></span></div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="nav-inner">
+        <a class="brand" href="#home" aria-label="Sagor Chandra Howlader (@iamsagorhowlader) — home"><span class="brand-text" data-text="iamsagorhowlader">iamsagorhowlader</span></a>
+        <nav class="main-nav" aria-label="Main">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#service" class="nav-link">Services</a>
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#play" class="nav-link">Play</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <span class="nav-status"><i></i>Available</span>
+          <div class="nav-tools">
+            <button class="icon-btn icon-theme" type="button" aria-label="Toggle color theme" title="Toggle dark / light" aria-pressed="false">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+            </button>
+            <button class="icon-btn icon-glass" type="button" aria-label="Toggle liquid glass" title="Toggle liquid glass" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 10a6 6 0 0 1-12 0c0-3.6 6-10 6-10Z"/><path d="M9.4 13.4a2.6 2.6 0 0 0 2.6 2.6"/></svg>
+            </button>
+          </div>
+          <a class="btn btn-ink btn-sm" href="#contact">Let's talk</a>
+          <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+        </div>
+      </div>
+      <div class="nav-progress" aria-hidden="true"><span></span></div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile">
+        <a href="#about">About</a>
+        <a href="#service">Services</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#play">Play</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span class="mobile-meta">Gazipur, Bangladesh — 2026</span>
+    </div>
+
+    <main id="main-content">
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="hero-meta">
+          <span>Portfolio — 2026</span>
+          <span>Gazipur, Bangladesh</span>
+          <span>Software &amp; Systems Engineer</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow reveal">Software &amp; Systems Engineer</p>
+            <h1 class="hero-name reveal">
+              <span>Sagor</span>
+              <span class="outline">Chandra</span>
+              <span class="outline">Howlader</span>
+            </h1>
+            <p class="hero-sub reveal">
+              I build thoughtful web experiences, embedded hardware integrations,
+              and the infrastructure that keeps them running — from the first screen
+              to the last solder joint.
+            </p>
+            <div class="hero-cta reveal">
+              <a class="btn btn-ink" href="#work">Selected work <span aria-hidden="true">↗</span></a>
+              <a class="link-arrow" href="resume.pdf" target="_blank" rel="noreferrer">Download résumé</a>
+            </div>
+          </div>
+
+          <div class="hero-portrait reveal">
+            <div class="portrait-frame">
+              <div class="portrait-card">
+                <picture>
+                  <source srcset="profile.webp" type="image/webp" />
+                  <img src="profile.jpg" alt="Sagor Chandra Howlader" width="447" height="615" decoding="async" fetchpriority="high" />
+                </picture>
+                <a class="portrait-handle" href="https://www.instagram.com/iamsagorhowlader/" target="_blank" rel="noreferrer">@iamsagorhowlader <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="portrait-stamp" aria-hidden="true">
+                <svg viewBox="0 0 100 100">
+                  <defs><path id="circlePath" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" /></defs>
+                  <text><textPath href="#circlePath">OPEN FOR WORK • AVAILABLE • OPEN FOR WORK • AVAILABLE • </textPath></text>
+                </svg>
+                <span>↗</span>
+              </div>
+            </div>
+            <ul class="portrait-socials" aria-label="Social profiles">
+              <li>
+                <a href="https://github.com/iamsagorhowlader" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/iamsagorhowlader" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/iamsagorhowlader/" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.35 3.608 1.325.975.975 1.263 2.242 1.325 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.35 2.633-1.325 3.608-.975.975-2.242 1.263-3.608 1.325-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.35-3.608-1.325-.975-.975-1.263-2.242-1.325-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.35-2.633 1.325-3.608.975-.975 2.242-1.263 3.608-1.325 1.266-.058 1.646-.07 4.85-.07M12 0C8.741 0 8.332.014 7.052.072 5.197.153 3.52.673 2.242 1.95.964 3.228.444 4.905.363 6.76.014 8.041 0 8.45 0 12s.014 3.959.072 5.24c.081 1.855.601 3.532 1.878 4.81 1.278 1.278 2.955 1.798 4.81 1.879C8.041 23.986 8.45 24 12 24s3.959-.014 5.24-.072c1.855-.081 3.532-.601 4.81-1.879 1.278-1.278 1.798-2.955 1.879-4.81C23.986 15.959 24 15.55 24 12s-.014-3.959-.072-5.24c-.081-1.855-.601-3.532-1.879-4.81C20.771.673 19.094.153 17.24.072 15.959.014 15.55 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.facebook.com/iamsagorhowlader" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:sagorchandrahowlader@gmail.com" aria-label="Email" title="Email">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7 12 13l8.5-6"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>SOFTWARE ENGINEERING</span><span>✳</span><span>EMBEDDED SYSTEMS</span><span>✳</span><span>WEB DEVELOPMENT</span><span>✳</span><span>IT INFRASTRUCTURE</span><span>✳</span>
+            <span>SOFTWARE ENGINEERING</span><span>✳</span><span>EMBEDDED SYSTEMS</span><span>✳</span><span>WEB DEVELOPMENT</span><span>✳</span><span>IT INFRASTRUCTURE</span><span>✳</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section">
+        <div class="section-head reveal">
+          <span class="num">01</span>
+          <span class="section-label">About</span>
+          <span class="section-line" aria-hidden="true"></span>
+          <span class="section-note">A little context</span>
+        </div>
+        <div class="about-grid">
+          <h2 class="display reveal">A practical engineer<br />with a <em>broad lens.</em></h2>
+          <div class="about-body reveal">
+            <p class="lead">I like understanding how things work, from the interface someone touches to the hardware and infrastructure underneath it.</p>
+            <p>A Computer Science &amp; Engineering graduate from the University of Global Village, I work across web application development, embedded hardware integrations, and IT infrastructure. I bring a practical troubleshooting mindset to building clean, reliable solutions.</p>
+            <dl class="facts">
+              <div><dt>Education</dt><dd>B.Sc. Computer Science &amp; Engineering</dd></div>
+              <div><dt>CGPA</dt><dd>3.63 / 4.00</dd></div>
+              <div><dt>Based in</dt><dd>Gazipur, Bangladesh</dd></div>
+              <div><dt>Open to</dt><dd>Remote · Hybrid · On-site</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="chips reveal">
+          <span>JavaScript</span><span>HTML &amp; CSS</span><span>C / C++</span><span>Python</span><span>Java</span><span>Arduino</span><span>Networking</span><span>IT Support</span>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="service" class="section">
+        <div class="section-head reveal">
+          <span class="num">02</span>
+          <span class="section-label">Services</span>
+          <span class="section-line" aria-hidden="true"></span>
+          <span class="section-note">What I do</span>
+        </div>
+        <div class="service-layout">
+          <h2 class="display reveal">What I<br /><em>can do.</em></h2>
+          <div class="service-list">
+            <article class="svc reveal">
+              <span class="svc-num">01</span>
+              <div class="svc-main">
+                <h3>Software Engineering</h3>
+                <p>I build reliable applications end to end — clean structure, sensible APIs, and code that's easy to pick up again months later.</p>
+                <ul class="svc-tags"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>REST APIs</li></ul>
+              </div>
+            </article>
+            <article class="svc reveal">
+              <span class="svc-num">02</span>
+              <div class="svc-main">
+                <h3>Web Development</h3>
+                <p>Responsive, accessible front-ends with purposeful motion and a focus on performance — built to feel fast on any device.</p>
+                <ul class="svc-tags"><li>HTML &amp; CSS</li><li>Responsive</li><li>Animation</li><li>Accessibility</li></ul>
+              </div>
+            </article>
+            <article class="svc reveal">
+              <span class="svc-num">03</span>
+              <div class="svc-main">
+                <h3>Embedded Systems</h3>
+                <p>Hardware that talks to software — sensor-driven builds from RFID check-in to autonomous robots, on Arduino and C/C++.</p>
+                <ul class="svc-tags"><li>Arduino</li><li>C / C++</li><li>RFID</li><li>Sensors</li><li>Robotics</li></ul>
+              </div>
+            </article>
+            <article class="svc reveal">
+              <span class="svc-num">04</span>
+              <div class="svc-main">
+                <h3>IT Infrastructure</h3>
+                <p>Networking, systems, and support with a practical troubleshooting mindset — keeping hardware and connections dependable.</p>
+                <ul class="svc-tags"><li>Networking</li><li>IT Support</li><li>Hardware</li><li>Diagnostics</li></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" class="section">
+        <div class="section-head reveal">
+          <span class="num">03</span>
+          <span class="section-label">Selected Work</span>
+          <span class="section-line" aria-hidden="true"></span>
+          <span class="section-note">Hardware meets software</span>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-feature reveal">
+            <div class="work-visual visual-rfid">
+              <div class="rfid-reader"><i></i><i></i><i></i><b>RFID</b><span>RC522</span></div>
+              <div class="rfid-token">ACCESS<br /><strong>GRANTED</strong><small>● ● ● ● 2048</small></div>
+            </div>
+            <div class="work-copy">
+              <h3>Smart Attendance System</h3>
+              <p>A card-based check-in flow using an RFID reader and Arduino to automate attendance capture and reduce repetitive manual work.</p>
+              <div class="work-tags"><span>Arduino</span><span>RFID</span><span>C / C++</span></div>
+              <a class="link-arrow" href="mailto:sagorchandrahowlader@gmail.com?subject=RFID%20Smart%20Attendance%20System">Ask about this project ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-visual visual-reaction">
+              <div class="reaction-screen"><span>YOUR TIME</span><strong>00<span>.</span>248</strong><small>SECONDS</small><div class="reaction-bar"><i></i></div></div>
+            </div>
+            <div class="work-copy">
+              <h3>Human Reaction Checker</h3>
+              <p>A desktop utility that turns a simple reflex test into a clear, interactive way to measure reaction speed.</p>
+              <div class="work-tags"><span>Java</span><span>GUI</span></div>
+              <a class="link-arrow" href="mailto:sagorchandrahowlader@gmail.com?subject=Human%20Reaction%20Checker">Ask about this ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-visual visual-robot">
+              <div class="track"><div class="track-line"></div><div class="robot"><span class="sensor sensor-l"></span><span class="sensor sensor-m"></span><span class="sensor sensor-r"></span><div class="robot-body"><i></i><i></i></div><span class="wheel wheel-l"></span><span class="wheel wheel-r"></span></div></div>
+            </div>
+            <div class="work-copy">
+              <h3>Line Following Car</h3>
+              <p>An Arduino-powered robot that reads an infrared sensor array and follows a marked track with responsive motor control.</p>
+              <div class="work-tags"><span>Embedded</span><span>Robotics</span></div>
+              <a class="link-arrow" href="mailto:sagorchandrahowlader@gmail.com?subject=Line%20Following%20Car">Ask about this ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="section">
+        <div class="section-head reveal">
+          <span class="num">04</span>
+          <span class="section-label">Experience</span>
+          <span class="section-line" aria-hidden="true"></span>
+          <span class="section-note">Leadership &amp; community</span>
+        </div>
+        <div class="exp-layout">
+          <h2 class="display reveal">Making space for<br /><em>others to build.</em></h2>
+          <div class="exp-list">
+            <article class="exp-item reveal">
+              <span class="exp-year">SUMMER 2024</span>
+              <div class="exp-main">
+                <h3>President <span>— UGV Programming Club</span></h3>
+                <p>Led programming contests from planning through publication. Designed competition formats and problem sets, and coordinated judges, volunteers, and participants.</p>
+                <div class="work-tags"><span>Leadership</span><span>Event Management</span><span>Mentorship</span></div>
+              </div>
+            </article>
+            <article class="exp-item reveal">
+              <span class="exp-year">WINTER 2024</span>
+              <div class="exp-main">
+                <h3>General Secretary <span>— UGV Programming Club</span></h3>
+                <p>Coordinated club initiatives, meetings, and communications. Kept activities on track, delegated work with committees and volunteers.</p>
+                <div class="work-tags"><span>Operations</span><span>Documentation</span><span>Communication</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education" class="section">
+        <div class="section-head reveal">
+          <span class="num">05</span>
+          <span class="section-label">Education</span>
+          <span class="section-line" aria-hidden="true"></span>
+          <span class="section-note">The foundations</span>
+        </div>
+        <div class="edu-layout">
+          <h2 class="display reveal">Learning by<br /><em>layering.</em></h2>
+          <div class="edu-list reveal">
+            <div class="edu-item"><span class="edu-year">2021 — 2025</span><div><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>University of Global Village (UGV)</p></div><strong>3.63</strong></div>
+            <div class="edu-item"><span class="edu-year">2018 — 2020</span><div><h3>Higher Secondary Certificate</h3><p>Gazipur City College · Science</p></div><strong>4.25</strong></div>
+            <div class="edu-item"><span class="edu-year">2016 — 2018</span><div><h3>Secondary School Certificate</h3><p>T &amp; T Adarsha High School · Science</p></div><strong>4.28</strong></div>
+            <div class="edu-extra">
+              <div><span class="section-label">Courses</span><p>IT Support · Intensive English Language Course-I, University of Global Village (IQAC)</p></div>
+              <div><span class="section-label">Languages</span><p>Bangla (Native) · English (Fluent) · Hindi (Conversational)</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAY -->
+      <section id="play" class="section play">
+        <div class="section-head reveal">
+          <span class="num">06</span>
+          <span class="section-label">Play</span>
+          <span class="section-line" aria-hidden="true"></span>
+          <span class="section-note">Take a short break</span>
+        </div>
+        <div class="play-grid">
+          <div class="game-card reveal">
+            <div class="game-hud">
+              <div class="hud-item"><span class="hud-label">Score</span><strong id="bbScore">0</strong></div>
+              <div class="hud-item"><span class="hud-label">Level</span><strong id="bbLevel">1</strong></div>
+              <div class="hud-item"><span class="hud-label">Lives</span><strong id="bbLives" aria-live="polite">3</strong></div>
+              <div class="hud-item"><span class="hud-label">Best</span><strong id="bbBest">0</strong></div>
+              <button class="btn btn-quiet btn-sm" id="bbPause" type="button" aria-label="Pause game">Pause</button>
+            </div>
+            <div class="game-stage">
+              <canvas id="brickCanvas" tabindex="0" aria-label="Brick breaker game"></canvas>
+              <div class="game-overlay is-visible" id="bbOverlay">
+                <p id="bbMessage">Tap or click start to play</p>
+                <button class="btn btn-ink" id="bbStart" type="button">Start game</button>
+              </div>
+            </div>
+            <p class="game-hint">Drag to move the paddle · Space to launch</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact">
+        <div class="section-head reveal">
+          <span class="num">07</span>
+          <span class="section-label">Contact</span>
+          <span class="section-line" aria-hidden="true"></span>
+          <span class="section-note">Good things start somewhere</span>
+        </div>
+        <div class="contact-head reveal">
+          <h2 class="contact-title">Let's build<br />something <em>useful.</em></h2>
+          <div class="contact-side">
+            <span class="nav-status"><i></i>Available for work</span>
+            <p>Open for full-time, remote, hybrid, and on-site roles. If you're building something thoughtful, I'd like to hear about it.</p>
+            <a class="btn btn-ink" href="mailto:sagorchandrahowlader@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-block">
+            <span class="section-label">Email</span>
+            <a href="mailto:sagorchandrahowlader@gmail.com">sagorchandrahowlader@gmail.com</a>
+          </div>
+          <div class="contact-block">
+            <span class="section-label">Phone / WhatsApp</span>
+            <a href="tel:+8801792861244">+880 1792-861244</a>
+          </div>
+          <div class="contact-block">
+            <span class="section-label">Based in</span>
+            <span>Gazipur, Bangladesh</span>
+          </div>
+          <div class="contact-block">
+            <span class="section-label">Elsewhere</span>
+            <div class="socials">
+              <a href="https://github.com/iamsagorhowlader" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/iamsagorhowlader" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href="https://www.instagram.com/iamsagorhowlader/" target="_blank" rel="noreferrer">Instagram ↗</a>
+              <a href="https://www.facebook.com/iamsagorhowlader" target="_blank" rel="noreferrer">Facebook ↗</a>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="contact-form-head">
+            <span class="section-label">Message</span>
+            <p>Fill this in and it opens your email app, pre-filled.</p>
+          </div>
+          <div class="contact-form-grid">
+            <label class="field"><span>Name</span><input id="cfName" name="name" type="text" autocomplete="name" required /></label>
+            <label class="field"><span>Email</span><input id="cfEmail" name="email" type="email" autocomplete="email" required /></label>
+            <label class="field field-wide"><span>Message</span><textarea id="cfMessage" name="message" rows="4" required></textarea></label>
+          </div>
+          <div class="contact-form-actions">
+            <button class="btn btn-ink" type="submit">Send message <span aria-hidden="true">↗</span></button>
+            <p class="form-status" id="cfStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>© <span id="year"></span> Sagor Chandra Howlader</span>
+        <nav aria-label="Footer">
+          <a href="#about">About</a>
+          <a href="#service">Services</a>
+          <a href="#work">Work</a>
+          <a href="#play">Play</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="install-app" id="installApp" type="button" hidden>Install app</button>
+        <a class="to-top" href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <nav class="tabbar" aria-label="App navigation">
+      <a class="tab is-active" href="#home" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="tab" href="#about" aria-label="About">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>About</span>
+      </a>
+      <a class="tab" href="#work" aria-label="Work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
+        <span>Work</span>
+      </a>
+      <a class="tab" href="#experience" aria-label="Experience">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><path d="M3 12h18"/></svg>
+        <span>Experience</span>
+      </a>
+      <a class="tab" href="#play" aria-label="Play">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 12h3M8.5 10.5v3M16 11h.01M18 13h.01"/></svg>
+        <span>Play</span>
+      </a>
+      <a class="tab" href="#contact" aria-label="Contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7 12 13l8.5-6"/></svg>
+        <span>Contact</span>
+      </a>
+    </nav>
+  </body>
+</html>
